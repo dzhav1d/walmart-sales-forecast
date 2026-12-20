@@ -1,6 +1,6 @@
 # Прогноз продаж Walmart на неделю вперёд
 
-[Итоговый ноутбук](ML_project_stage4.ipynb) · [Презентация с защиты](Walmart_M5.pptx) · [Данные M5](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data)
+[Презентация с защиты](Walmart_M5.pptx) · [Данные M5](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data)
 
 Прогнозируем, сколько единиц каждого из 3 049 товаров продадут за следующую неделю во всех десяти магазинах Walmart вместе. Используем историю продаж, цены, календарь праздников и дни выплат продовольственной помощи SNAP.
 
@@ -38,11 +38,11 @@ CatBoost уточняет среднее за последние четыре н
 | [2а. Данные и базовый прогноз](notebooks/ML_project_stage2a.ipynb) | Анализ продаж, временное разбиение и первые модели |
 | [2б. Аномалии](notebooks/ML_project_stage2b.ipynb) | Поиск выбросов и сравнение способов их обработки |
 | [3. Эксперименты](notebooks/ML_project_stage3.ipynb) | Подбор признаков и параметров CatBoost, переход к поправке к MA4 |
-| [4. Итоговая модель](ML_project_stage4.ipynb) | SHAP и LIME для CatBoost и Ridge, важность признаков, разбор ошибок и тест |
+| [4. Интерпретация и итоговые результаты](notebooks/ML_project_stage4.ipynb) | SHAP и LIME для CatBoost и Ridge, важность признаков, разбор ошибок и тест |
 
 ## Как повторить расчёты
 
-Итоговый ноутбук можно запустить отдельно. Все графики и таблицы уже сохранены в нём.
+Все четыре ноутбука находятся в папке `notebooks/`. Этап 4 можно запустить отдельно. Графики и таблицы уже сохранены в ноутбуке.
 
 Скачайте проект и откройте терминал в корневой папке репозитория. Для расчётов использовали Python 3.13.
 Создайте окружение и запустите JupyterLab.
@@ -56,9 +56,9 @@ python -m jupyter lab
 
 В Windows для активации окружения в PowerShell используйте `.\.venv\Scripts\Activate.ps1`.
 
-Откройте `ML_project_stage4.ipynb` и выполните ячейки сверху вниз. Ноутбук ищет данные в папке `data/`. Если файлов нет, он попробует скачать их с Kaggle.
+Для проверки модели на тесте откройте `notebooks/ML_project_stage4.ipynb` и выполните ячейки сверху вниз. Ноутбук ищет папку `data/` в рабочем каталоге ядра Jupyter. Если файлов нет, он попробует скачать их с Kaggle.
 
-Если вы уже скачали [набор M5](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data), поместите файлы `calendar.csv`, `sales_train_evaluation.csv` и `sell_prices.csv` в папку `data/`. Другой путь можно задать переменной окружения `M5_DATA_DIR`.
+Если вы уже скачали [набор M5](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data), при запуске через JupyterLab поместите файлы `calendar.csv`, `sales_train_evaluation.csv` и `sell_prices.csv` в папку `notebooks/data/`. Другой путь можно задать переменной окружения `M5_DATA_DIR`.
 
 Для повторения ранних экспериментов откройте нужный ноутбук в папке `notebooks/`. Этапы 2а и 2б загружают данные через KaggleHub и требуют входа в Kaggle. Для этапа 3 можно указать абсолютный путь к тем же CSV через `M5_DATA_DIR`.
 
