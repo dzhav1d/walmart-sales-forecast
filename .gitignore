@@ -1,0 +1,16 @@
+.venv/
+.env
+.env.*
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/
+catboost_info/
+data/
+*.csv
+*.parquet
+*.zip
+.kaggle/
+kaggle.json
